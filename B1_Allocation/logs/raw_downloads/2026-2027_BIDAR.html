@@ -1,0 +1,935 @@
+<!DOCTYPE html><html lang="en"><head><title>MIS Report | Pradhan Mantri Awaas Yojana-Gramin</title>
+    <script type="text/javascript">
+        function printform() {
+            var printContent = document.getElementById('content-middle');
+            if (!printContent) return;
+            var windowUrl = 'about:blank';
+            var uniqueName = new Date();
+            var windowName = 'Print' + uniqueName.getTime();
+            var printWindow = window.open(windowUrl, windowName, 'left=50000,top=50000,width=800,height=600');
+            printWindow.document.write('<!DOCTYPE html><html lang="en"><head><title>Print Report</title></head><body>');
+            printWindow.document.write(printContent.innerHTML);
+            printWindow.document.write('</body></html>');
+            printWindow.document.close();
+            printWindow.focus();
+            printWindow.print();
+            printWindow.close();
+        }
+
+        // Live Region Status Announcer (WCAG 4.1.3)
+        function notifyScreenReader(message) {
+            var liveRegion = document.getElementById('srLiveStatus');
+            if (liveRegion) {
+                liveRegion.textContent = '';
+                setTimeout(function () {
+                    liveRegion.textContent = message;
+                }, 100);
+            }
+        }
+    </script>
+    <script type="text/javascript">
+        var gridViewScroll = null;
+        window.onload = function () {
+            var gv = document.getElementById("ctl00_ContentPlaceHolder1_gvData");
+            if (gv && typeof GridViewScroll !== 'undefined') {
+                gridViewScroll = new GridViewScroll({
+                    elementID: "ctl00_ContentPlaceHolder1_gvData",
+                    freezeColumn: true,
+                    freezeFooter: false,
+                    freezeColumnCssClass: "GridViewScrollItemFreeze",
+                    freezeFooterCssClass: "GridViewScrollFooterFreeze",
+                    freezeHeaderRowCount: 1,
+                    freezeColumnCount: 2,
+                    onscroll: function (scrollTop, scrollLeft) {
+                        console.log(scrollTop + " - " + scrollLeft);
+                    }
+                });
+                gridViewScroll.enhance();
+            }
+        }
+    </script>
+    <script type="text/javascript">
+        function skm_LockScreen() {
+            var lock = document.getElementById('skm_LockPane');
+            if (lock) lock.className = 'LockOn';
+            notifyScreenReader('Processing request, please wait...');
+        }
+    </script>
+    <style type="text/css">
+        /* bootstrap hack: fix content width inside hidden tabs */
+        .tab-content > .tab-pane:not(.active),
+        .pill-content > .pill-pane:not(.active) {
+            display: block;
+            height: 0;
+            overflow-y: hidden;
+        }
+        /* bootstrap hack end */
+
+        .card { border: 0; background: #fff; width: 100%; box-shadow: 0 2px 2px 0 rgba(0,0,0,.14), 0 3px 1px -2px rgba(0,0,0,.2), 0 1px 5px 0 rgba(0,0,0,.12); }
+        .card.card-plain { background: transparent; box-shadow: none; }
+        .card .card-header { border-radius: 0px; padding: .5rem 15px; border: 0; }
+        .card-plain .card-header:not(.card-avatar) { margin-left: 0; margin-right: 0; }
+        .card .card-body { padding: 15px 30px; }
+        .card .card-header-primary { background: linear-gradient(60deg,#243649,#283a4c); box-shadow: 0 5px 20px 0 rgba(0,0,0,.2), 0 13px 24px -11px rgb(25, 92, 159); }
+        .card .card-header .nav-tabs { padding: 0; border: none; margin: 0; }
+        .nav-tabs .nav-item.active { background-color: hsla(0,0%,100%,.2); transition: background-color .3s .2s; border-radius: 2px; }
+        .nav-tabs .nav-item .nav-link { color: #fff; border: 0; margin: 0; border-radius: 3px; line-height: 24px; text-transform: uppercase; font-size: 12px; padding: 6px 15px; background-color: transparent; transition: background-color .3s 0s; }
+        .nav-tabs .nav-item .nav-link { border: 0 !important; color: #fff !important; background-color: transparent !important; }
+        .pdf-excel-cls { text-align: right; }
+        .btn-info-excel, .btn-info-pdf { padding: 0px 5px !important; }
+
+        /* Screen Reader Only Utility Class (WCAG 1.3.1) */
+        .sr-only { position: absolute !important; width: 1px !important; height: 1px !important; padding: 0 !important; margin: -1px !important; overflow: hidden !important; clip: rect(0, 0, 0, 0) !important; white-space: nowrap !important; border: 0 !important; }
+
+        /* Keyboard Focus Indicator (WCAG 2.4.7, 1.4.11) */
+        a:focus, button:focus, .btn:focus, input:focus, select:focus, [tabindex="0"]:focus, .nav-tabs .nav-item .nav-link:focus {
+            outline: 3px solid #0056b3 !important;
+            outline-offset: 2px !important;
+        }
+
+        .scrollable-grid-region { overflow: auto; width: 100%; border: 1px solid #ddd; }
+    </style>
+
+    <script type="text/javascript">
+        function tabval() {
+            var tab = document.getElementById('ctl00_ContentPlaceHolder1_hidTAB').value;
+            $('#myTab a[href="' + tab + '"]').tab('show');
+        };
+    </script>
+    <script type="text/javascript">
+        function SetTarget() { document.forms[0].target = "_blank"; }
+    </script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"><meta name="robots" content="noindex"><meta name="description" content="Rural housing programme,as an independent programme , started with Indira Awaas Yojana (IAY) in January 1996. Although IAY addressed the housing needs in the rural areas, certain gaps were identified during the concurrent evaluations and the performance Audit by Comptroller and Auditor General (CAG) of India in 2014."><meta name="keywords" content="Pmayg,pmay-g,iay,pradhan mantri awaas yojana,indra awaas yojana,pradhan mantri awaas yojana gramin"><link rel="icon" type="image/png" href="/netiay/images/favicon-16x16.png" sizes="16x16"><link rel="icon" type="image/png" href="/netiay/images/favicon-32x32.png" sizes="32x32"><link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"><link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.8.2/css/all.min.css" rel="stylesheet"><link href="/netiay/Css/hover.css?v=3.0.0" rel="stylesheet" media="all">
+
+    <!-- Latest compiled and minified CSS -->
+    <link href="/netiay/Css/bootstrap.min.css?v=3.0.0" rel="stylesheet"><link href="/netiay/Css/local.css?v=3.2.0" rel="stylesheet"><link href="/netiay/Css/main_style.css?v=3.0.0" rel="stylesheet"><link rel="stylesheet" href="/netiay/Css/gridviewscroll.css?v=1.2">
+    
+
+    <!--[if lt IE 9]>s
+     <script src="//html5shim.googlecode.com/svn/trunk/html5.js"></script>
+     <![endif]-->
+    <!-- HTML5 shim and Respond.js IE8 support of HTML5 elements and media queries -->
+
+    <!--[if lt IE 9]>
+      <script src="https://oss.maxcdn.com/libs/html5shiv/3.7.0/html5shiv.js"></script>
+      <script src="https://oss.maxcdn.com/libs/respond.js/1.3.0/respond.min.js"></script>
+    <![endif]-->
+
+    <!-- Optional JavaScript -->
+    <!-- jQuery library -->
+    <script src="/netiay/js/jquery.min.js?v=3.0.0"></script>
+    <script src="/netiay/js/main.js?v=3.0.0"></script>
+    
+    <script src="/netiay/js/jquery.marquee.min.js?v=3.0.0"></script>
+    <script src="/netiay/js/bootstrap.min.js?v=3.0.0"></script>
+    <script src="/netiay/js/bootstrap-dropdownhover.js"></script>
+    <script type="text/javascript" src="/netiay/js/gridviewscroll.js?v=3.0.1"></script>
+    <script type="text/javascript" src="/netiay/js/title.js"></script>
+    <!-- Latest compiled JavaScript -->
+    <script type="text/javascript">
+        function HeaderController($scope, $location) {
+            $scope.isActive = function (viewLocation) {
+                return viewLocation === $location.path();
+            };
+        }
+    </script>
+</head>
+<body style="background-color: #f6f6f6;">
+    <form name="aspnetForm" method="post" action="./Allocation_PhaseWiseReport.aspx" id="aspnetForm">
+<div>
+<input type="hidden" name="__EVENTTARGET" id="__EVENTTARGET" value="">
+<input type="hidden" name="__EVENTARGUMENT" id="__EVENTARGUMENT" value="">
+<input type="hidden" name="__LASTFOCUS" id="__LASTFOCUS" value="">
+<input type="hidden" name="__VIEWSTATE" id="__VIEWSTATE" value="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">
+</div>
+
+<script type="text/javascript">
+//<![CDATA[
+var theForm = document.forms['aspnetForm'];
+if (!theForm) {
+    theForm = document.aspnetForm;
+}
+function __doPostBack(eventTarget, eventArgument) {
+    if (!theForm.onsubmit || (theForm.onsubmit() != false)) {
+        theForm.__EVENTTARGET.value = eventTarget;
+        theForm.__EVENTARGUMENT.value = eventArgument;
+        theForm.submit();
+    }
+}
+//]]>
+</script>
+
+
+<div>
+
+	<input type="hidden" name="__VIEWSTATEGENERATOR" id="__VIEWSTATEGENERATOR" value="89C8C1B2">
+</div>
+
+        <div id="main">
+            <!-- start region header top -->
+            <div class="top-head">
+                <div class="container-fluid">
+                    <div class="row">
+                        <div class="col-md-12 mb-pd-0">
+                            <!-- ## govt. of India -->
+                            <div class="rd-main">
+                                <div class="rural-development text-center">
+                                    <span>GOVERNMENT OF INDIA</span>
+                                </div>
+                            </div>
+                            <!-- ## top right header menu item -->
+                            <div class="tr-header-menu">
+                                <nav class="navbar">
+                                    <div id="" class="">
+                                        <ul class="nav navbar-nav main-content">
+                                            <li class="hidden-xs hidden-sm"><a href="#content">SKIP TO MAIN CONTENT</a></li>
+                                            <li class="hidden-xs hidden-sm"><a href="https://pmayg.dord.gov.in/netiayHome/screen-reader-access.aspx">SCREEN READER ACCESS</a></li>
+                                            <li class="dropdown"><a class="dropdown-toggle" data-toggle="dropdown" href="#"><i class="fas fa-search"></i></a>
+                                                <ul class="dropdown-menu search-top">
+                                                    <li>
+                                                        <div class="input-group">
+                                                            <input type="text" class="form-control form-search" placeholder="Search">
+                                                            <div class="input-group-btn">
+                                                                <button class="btn btn-default input-group-search" type="submit">
+                                                                    <i class="fas fa-search"></i>
+                                                                </button>
+                                                            </div>
+                                                        </div>
+                                                    </li>
+                                                </ul>
+                                            </li>
+                                            <li><a href="/netiay/images/PMAYG.png" download="" title="! Download Pmay-G Logo In PNG."><i class="fas fa-download"></i></a>
+                                            </li>
+                                            <li class="dropdown"><a class="dropdown-toggle" data-toggle="dropdown" href="#"><i class="fas fa-text-height"></i><span class="caret"></span></a>
+                                                <ul class="dropdown-menu dropdn-font">
+                                                    <li><a href="#" class="fontSizePlus">A<sup>+</sup></a></li>
+                                                    <li><a href="#" class="fontReset">A</a></li>
+                                                    <li><a href="#" class="fontSizeMinus">A<sup>-</sup></a></li>
+                                                </ul>
+                                            </li>
+                                            <li class="dropdown"><a class="dropdown-toggle" data-toggle="dropdown" href="#"><i class="far fa-futbol"></i><span class="caret"></span></a>
+                                                <ul class="dropdown-menu dropdown-social-icon">
+                                                    <li><a href="https://m.facebook.com/IndiaRuralDev" target="_blank" title="External Link that opens in a new window" onclick="return confirm('This link will take you to an external web site.')"><i class="fab fa-facebook-square fb-color"></i>Facebook</a></li>
+                                                    <li><a href="https://twitter.com/MoRD_GOI" target="_blank" title="External Link that opens in a new window" onclick="return confirm('This link will take you to an external web site.')"><i class="fab fa-twitter-square tw-color"></i>Twitter</a></li>
+                                                    <li><a href="https://www.youtube.com/channel/UCU4t9qjG9knciWAfHsZNNXQ" title="External Link that opens in a new window" onclick="return confirm('This link will take you to an external web site.')"><i class="fab fa-youtube-square yt-color"></i>Youtube</a></li>
+                                                    <li><a href="https://www.instagram.com/indiaruraldev/" title="External Link that opens in a new window" onclick="return confirm('This link will take you to an external web site.')"><i class="fab fa-instagram ig-color"></i>Instagram</a></li>
+                                                </ul>
+                                            </li>
+                                            <li class="dropdown"><a class="dropdown-toggle" data-toggle="dropdown" href="#"><i class="far fa-newspaper"></i><span class="caret"></span></a>
+                                                <ul class="dropdown-menu different-event">
+                                                    <li><a href="https://rural.nic.in/whats-new" target="_blank" onclick="return confirm('This link will take you to an external web site.')">Event Calender</a></li>
+                                                    <li><a href="https://rural.nic.in/press-release" target="_blank" onclick="return confirm('This link will take you to an external web site.')">Press Release</a></li>
+                                                    <li><a href="https://rural.nic.in/document/advertisement-tenders" target="_blank" onclick="return confirm('This link will take you to an external web site.')">Advertisement</a></li>
+                                                </ul>
+                                            </li>
+                                            <li class="br-1 dropdown">
+                                                <a class="dropdown-toggle" data-toggle="dropdown" href="#"><i class="fa fa-language"></i>&nbsp;&nbsp;<span class="englishLang">Languages</span><span class="hindiLang" style="display: none;">भाषा</span>&nbsp;<span class="caret"></span></a>
+                                                <ul class="dropdown-menu dd-tm different-event">
+                                                    <li><a href="javascript:changeLanguage('en')">English</a></li>
+                                                    <li><a href="javascript:changeLanguage('hi')">हिंदी</a></li>
+                                                </ul>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </nav>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- End Region header top -->
+            <div class="mid-wrapper header-bg">
+                <div class="container-fluid">
+                    <div class="row">
+                        <div class="col-md-6 col-sm-6 col-xs-8">
+                            <div class="emblem-dk">
+                                <img src="/netiay/images/emblem-dark.png" width="60" height="100" alt="national emblem">
+                                <div class="emblem-text">
+                                    <span class="mt-6">ग्रामीण विकास मंत्रालय</span>
+                                    <span>प्रधान मंत्री आवास योजना-ग्रामीण</span>
+                                    <span class="mt-6 dpn">MINISTRY OF RURAL DEVELOPMENT</span>
+                                    <span class="dpn">PRADHAN MANTRI AWAAS YOJANA-GRAMIN</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6 col-sm-6 col-xs-4">
+                            <div class="rt-logo">
+                                <ul class="lg-list">
+                                    <li class="hidden-xs hidden-sm">
+                                        <a href="https://play.google.com/store/apps/details?id=com.nic.gramsamvaad" target="_blank" onclick="return confirm('This link will take you to an external web site.')">
+                                            <img src="/netiay/images/google-play.png" style="max-width: 100%; height: auto; width: 38px;" alt="" class="img-responsive gg-play" title="Awaas Plus (Google Play)"></a>
+                                        <a href="https://itunes.apple.com/us/app/gram-samvaad-%E0%A4%97-%E0%A4%B0-%E0%A4%AE-%E0%A4%B8-%E0%A4%B5-%E0%A4%A6/id1293822989?mt=8" target="_blank" onclick="return confirm('This link will take you to an external web site.')">
+                                            <img src="/netiay/images/app-store.png" alt="" style="max-width: 100%; height: auto; width: 35px;" class="img-responsive app-store" title="Awaas Plus (App Store)"></a>
+                                    </li>
+                                    <li class="hidden-xs">
+                                        <a href="https://play.google.com/store/apps/details?id=rural.housing&amp;hl=en" target="_blank" onclick="return confirm('This link will take you to an external web site.')">
+                                            <img src="/netiay/images/app-icon/google-play.png" alt="" class="img-responsive gg-play" title="Awaas App (Google Play)"></a>
+                                        <a href="https://itunes.apple.com/in/app/awaas-app-%E0%A4%86%E0%A4%B5-%E0%A4%B8-%E0%A4%90%E0%A4%AA/id1297339098?mt=8&amp;ign-itsct=1297339098-1297339098&amp;ign-itscg=0176&amp;ign-mpt=uo%3D4" target="_blank" onclick="return confirm('This link will take you to an external web site.')">
+                                            <img src="/netiay/images/app-icon/app-store.png" alt="" class="img-responsive app-store" title="Awaas App (App Store)"></a>
+                                    </li>
+                                    <li>
+                                        <img src="/netiay/images/pmay-g-logo.png" alt="Pmayg logo" class="img-responsive logo-mn" title=""></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <header class="">
+                <div class="container-fluid">
+                    <div class="row">
+                        <div class="col-md-12">
+                            <nav class="navbar mb-0 hd-nav">
+                                <div class="main-navbar">
+                                    <div class="navbar-header">
+                                        <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#myNavbar">
+                                            <span class="icon-bar"></span>
+                                            <span class="icon-bar"></span>
+                                            <span class="icon-bar"></span>
+                                        </button>
+                                        <a class="navbar-brand hidden-md hidden-lg hidden-sm" href="#">Main Menu</a>
+                                    </div>
+                                    <div class="collapse navbar-collapse" id="myNavbar" data-hover="dropdown">
+                                        <ul class="nav navbar-nav navbar-sub" id="sub-navbar">
+                                            <li class="active"><a href="https://pmayg.dord.gov.in/netiayHome/home.aspx"><i class="fas fa-home"></i></a></li>
+                                            <li class="active"><a href="https://pmayg.dord.gov.in/netiayHome/about.aspx">About Us</a></li>
+                                            <!-- Awaassoft -->
+                                            <li class="dropdown"><a href="#" class="dropdown-toggle" role="button">Awaassoft <span class="caret"></span></a>
+                                                <ul class="dropdown-menu dropdown-menu-dpdn">
+                                                    <li><a href="https://pmayg.dord.gov.in/netiay/loginmaster.aspx">Data Entry</a></li>
+                                                    <li><a href="https://report.pmayg.dord.gov.in/netiay/newreport.aspx">Report</a></li>
+                                                    <li><a href="https://awaassoft.pmayg.dord.gov.in/netiay/fto_transaction_details.aspx" target="_blank">FTO Tracking</a></li>
+                                                    
+                                                </ul>
+                                            </li>
+                                            <!-- -->
+                                            <li class="dropdown"><a href="#" class="dropdown-toggle" role="button">Documents <span class="caret"></span></a>
+                                                <ul class="dropdown-menu main-submenu">
+                                                    <li class="dropdown dropdown-submenu"><a href="#">User Manual</a>
+                                                        <ul class="dropdown-menu subcategory-menu">
+                                                            <li><a href="/netiay/Document/User-Manual-Mobileapp.pdf" target="_blank"><i class="fas fa-file-pdf"></i>User manual for Mobile Application</a></li>
+                                                            <li><a href="/netiay/Document/PMAYG-Registratio-Manual.pdf" target="_blank"><i class="fas fa-file-pdf"></i>User manual for PMAY-G Registration</a></li>
+                                                        </ul>
+                                                    </li>
+                                                    <!--<li class="dropdown dropdown-submenu"><a href="#">States</a>
+                                                        <ul class="dropdown-menu subcategory-menu">
+                                                            <li><a href="/netiay/Document/Book-Marg-Darshika.pdf" target="_blank"><i class="fas fa-file-pdf"></i>PMAY-G Marg Darsika - Rajasthan</a></li>
+                                                        </ul>
+                                                    </li>-->
+                                                </ul>
+                                            </li>
+                                            <!-- -->
+                                            <li class="dropdown"><a href="#" class="dropdown-toggle" role="button">Guidelines <span class="caret"></span></a>
+                                                <ul class="dropdown-menu dropdown-menu-dpdn">
+                                                    <li>
+                                                        <a href="https://pmayg.dord.gov.in/netiayHome/Uploaded/Guidelines-English_Book_Final.pdf" target="_blank"><i class="fas fa-file-pdf"></i>PMAY-G - (English)</a>
+                                                    </li>
+                                                    <li>
+                                                        <a href="https://pmayg.dord.gov.in/netiayHome/Uploaded/Guidelines-Hindi_book_final.pdf" target="_blank"><i class="fas fa-file-pdf"></i>PMAY-G - (Hindi)</a>
+                                                    </li>
+                                                    <li>
+                                                        <a href="https://pmayg.dord.gov.in/netiayHome/Document/Guidelines-RHISS-English.pdf" target="_blank"><i class="fas fa-file-pdf"></i>RHISS - English</a>
+                                                    </li>
+                                                    <li>
+                                                        <a href="https://pmayg.dord.gov.in/netiayHome/Document/Guidelines-RHISS-Hindi.pdf" target="_blank"><i class="fas fa-file-word"></i>RHISS - Hindi</a>
+                                                    </li>
+                                                    <li>
+                                                        <a href="https://pmayg.dord.gov.in/netiayHome/Document/Guidelines-on-Social-Audit.pdf" target="_blank"><i class="fas fa-file-pdf"></i>Guidelines on Social Audit</a>
+                                                    </li>
+                                                    <li>
+                                                        <a href="https://pmayg.dord.gov.in/netiayHome/Document/Guidelines-on-RMT.pdf" target="_blank"><i class="fas fa-file-pdf"></i>Guidelines on RMT</a>
+                                                    </li>
+                                                    <li>
+                                                        <a href="https://pmayg.dord.gov.in/netiayHome/Document/Guidelines-for-Construction-of-Demonstration-Houses.pdf" target="_blank"><i class="fas fa-file-pdf"></i>Guidelines for Construction of Demonstration Houses</a>
+                                                    </li>
+                                                </ul>
+                                            </li>
+                                            <!-- -->
+                                            <li class="dropdown"><a href="#" class="dropdown-toggle" role="button">Stakeholders <span class="caret"></span></a>
+                                                <ul class="dropdown-menu dropdown-menu-dpdn">
+                                                    <li><a href="https://awaassoft.pmayg.dord.gov.in/netiay/Benificiary.aspx" target="_blank">IAY/PMAYG Beneficiary</a></li>
+                                                    <li><a href="https://awaassoft.pmayg.dord.gov.in/netiay/AwaasPlus/secc_fm_details.aspx" target="_blank">SECC Family Member Details</a></li>
+                                                    <li><a href="https://pmayg.dord.gov.in/netiay/Masterlogin.aspx">Gram Panchayat</a></li>
+                                                    <li><a href="https://pmayg.dord.gov.in/netiay/Masterlogin.aspx">Block Panchayat</a></li>
+                                                    <li><a href="https://pmayg.dord.gov.in/netiay/Masterlogin.aspx">DRDA/ZP</a></li>
+                                                    <li class="dropdown dropdown-submenu"><a href="#">States</a>
+                                                        <ul class="dropdown-menu subcategory-menu">
+                                                            <li><a href="https://pmayg.dord.gov.in/netiay/Masterlogin.aspx">State (SNO)</a></li>
+                                                            <li><a href="https://pmayg.dord.gov.in/netiay/MultipleMasterLogin.aspx">Other</a></li>
+                                                        </ul>
+                                                    </li>
+                                                    <li><a href="https://pmayg.dord.gov.in/netiay/Masterlogin.aspx">Centre</a></li>
+                                                </ul>
+                                            </li>
+                                            <li class="dropdown"><a href="#" class="dropdown-toggle" role="button">Success Stories <span class="caret"></span></a>
+                                                <ul class="dropdown-menu dropdown-menu-dpdn">
+                                                    <li><a href="https://pmayg.dord.gov.in/netiayHome/photo-gallery.aspx">Photo Gallery</a></li>
+                                                    <li><a href="https://pmayg.dord.gov.in/netiayHome/video-tutorials.aspx">Video Tutorials</a></li>
+                                                    <li><a href="https://pmayg.dord.gov.in/netiayHome/Gaon-Vikas-Ki-Ore.aspx">Gaon Vikas Ki Ore (Episode)</a></li>
+                                                </ul>
+                                            </li>
+                                            <li><a href="https://pmayg.dord.gov.in/netiayHome/contact.aspx">Contact Us</a></li>
+                                            <li class="dropdown"><a href="#" class="dropdown-toggle" role="button">Housing Typologies <span class="caret"></span></a>
+                                                <ul class="dropdown-menu dropdown-menu-dpdn">
+                                                    <li><a href="/netiay/Document/Pahal.pdf" target="_blank">Pahal</a></li>
+                                                    <li><a href="/netiay/Document/Pahal-Volume-II.pdf" target="_blank">Pahal ( Vol. II )</a></li>
+                                                </ul>
+                                            </li>
+                                        </ul>
+                                        <ul class="nav navbar-nav navbar-right navbar-hdr-rt" id="sitemap-navbar">
+                                            <li><a href="https://pmayg.dord.gov.in/netiay/PBIDashboard/PMAYGDashboard.aspx" target="_blank">Analytics Dashboard</a></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </nav>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+
+            <!----- body section ------>
+            <div class="container-fluid">
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="bg-wrapper" id="content" role="main" style="min-height: 450px;">
+                            
+
+    <!-- ARIA Live Status Announcer (WCAG 4.1.3) -->
+    <div id="srLiveStatus" class="sr-only" aria-live="polite" aria-atomic="true">Report processed successfully. Data tables are updated.</div>
+
+    <!-- Main Landmark Region (WCAG 4.1.2) -->
+    <main role="main" id="content-middle">
+        
+        <!-- Breadcrumbs (WCAG 1.3.1, 4.1.2) -->
+        <div class="container-fluid">
+            <div class="row">
+                <nav aria-label="Breadcrumb">
+                    <ul class="breadcrumb">
+                        <li><a href="/netiay/Newreport.aspx">Home</a></li>
+                        <li class="active" aria-current="page">MIS Report</li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+
+        <div class="col-md-12">
+            <div class="row">
+                <div class="col-lg-2 col-md-3">
+                    <section class="panel panel-info panel-info-manual border-zero" aria-labelledby="filterHeading">
+                        <div class="panel-heading border-zero panel-heading-manual">
+                            <!-- Semantic Heading (WCAG 1.3.1) -->
+                            <h2 id="filterHeading" style="font-size: 15px; margin: 0; font-weight: bold; color: inherit;">
+                                <i class="fa fa-filter" aria-hidden="true"></i>&nbsp;<span>Selection Filters</span>
+                            </h2>
+                        </div>
+                        <div class="panel-body">
+                            <!-- Accessible Names on Selectors (WCAG 4.1.2) -->
+                            <div class="form-group">
+                                <select name="ctl00$ContentPlaceHolder1$ddlFinYear" onchange="javascript:skm_LockScreen();setTimeout('__doPostBack(\'ctl00$ContentPlaceHolder1$ddlFinYear\',\'\')', 0)" id="ctl00_ContentPlaceHolder1_ddlFinYear" class="form-control" aria-label="Select Year" style="width:100%;">
+	<option value="0">&lt;--Select--&gt;</option>
+	<option value="2010-2011">2010-2011</option>
+	<option value="2011-2012">2011-2012</option>
+	<option value="2012-2013">2012-2013</option>
+	<option value="2013-2014">2013-2014</option>
+	<option value="2014-2015">2014-2015</option>
+	<option value="2015-2016">2015-2016</option>
+	<option value="2016-2017">2016-2017</option>
+	<option value="2017-2018">2017-2018</option>
+	<option value="2018-2019">2018-2019</option>
+	<option value="2019-2020">2019-2020</option>
+	<option value="2020-2021">2020-2021</option>
+	<option value="2021-2022">2021-2022</option>
+	<option value="2022-2023">2022-2023</option>
+	<option value="2023-2024">2023-2024</option>
+	<option value="2024-2025">2024-2025</option>
+	<option value="2025-2026">2025-2026</option>
+	<option selected="selected" value="2026-2027">2026-2027</option>
+	<option value="ALLPMAYG">PMAYG Cumulative progress till date</option>
+
+</select>
+                            </div>
+                            <div class="form-group">
+                                <select name="ctl00$ContentPlaceHolder1$ddlScheme" onchange="javascript:skm_LockScreen();setTimeout('__doPostBack(\'ctl00$ContentPlaceHolder1$ddlScheme\',\'\')', 0)" id="ctl00_ContentPlaceHolder1_ddlScheme" class="form-control" aria-label="Select All central schemes" style="width:100%;">
+	<option value="0">&lt;--Select--&gt;</option>
+	<option selected="selected" value="PMAYG">PRADHAN MANTRI AWAAS YOJANA GRAMIN</option>
+	<option value="ALLCS">ALL CENTRAL SCHEMES (IAY+PMAY-G)</option>
+	<option value="ALLSS">ALL STATE SCHEMES</option>
+	<option value="AJAY">AADIM JAMATI AWAAS YOJANA</option>
+	<option value="SP_AH">ADDITIONAL HOUSES</option>
+	<option value="SP_ABL">AFFECTED BY LWE</option>
+	<option value="ABKAYG">ATAL BANDHKAM KAMGAR AWAAS YOJANA GRAMIN</option>
+	<option value="BSBAAY">BABA SAHEB BHIMRAO AMBEDKAR AWAAS YOJNA</option>
+	<option value="MK">BIJU PUCCA GHAR</option>
+	<option value="PBGYM">BIJU PUCCA GHAR YOJANA (MINING)</option>
+	<option value="ICMAY">CHIEF MINISTER BPL AWAAS YOJANA</option>
+	<option value="ICF">CONTINGENCY FUND</option>
+	<option value="ICS">CREDIT-CUM-SUBSIDY</option>
+	<option value="SP_CT">CYCLONE (THANE)</option>
+	<option value="SP_CP">CYCLONE PHAILIN</option>
+	<option value="DAY">PUNYASHLOK AHILYADEVI HOLKAR GHARKUL YOJANA</option>
+	<option value="DGY">DIVYANG GHARKUL YOJANA</option>
+	<option value="SP_EQ">EARTHQUAKE</option>
+	<option value="SP_FVS">FIRE VICTIMS</option>
+	<option value="SP_FV">FLOOD VICTIMS</option>
+	<option value="SP_FRAB">FOREST RIGHT ACT BENEFICIARIES</option>
+	<option value="SP_HR5P">HEAVY RAIN- 5PERCENT</option>
+	<option value="SP_IIHS">IAY INCENTIVE HOMESTEAD SCHEME</option>
+	<option value="IICEN">IAY INCENTIVE-HOMESTEAD SCHEME</option>
+	<option value="SP_I">INSURGENCY</option>
+	<option value="IHS">LAND PURCHASE-HOMESTEAD SCHEME</option>
+	<option value="LGAY">LOHIA GRAMIN AWAS YOJANA</option>
+	<option value="MAGY">MODI AWAAS GHARKUL YOJNA</option>
+	<option value="CMAAY">MUKHAY MANTRI ANTODAYA AWAAS YOJNA</option>
+	<option value="MMJAY">MUKHYA MANTRI LADLI BAHNA AWAAS YOJANA</option>
+	<option value="MMAYG">MUKHYA MANTRI AWAAS YOJANA GRAMIN (UP)</option>
+	<option value="MMGASY">MUKHYAMANTRI GRAMIN AWAAS SAHAYATA YOJANA</option>
+	<option value="MMGAY">MUKHYAMANTRI GRAMIN AWAAS YOJANA</option>
+	<option value="MWSKSY">MUKHYAMANTRI WAAS STHAL KRAY SAHAYATA YOJANA</option>
+	<option value="SP_NC">NATURAL CALAMITY</option>
+	<option value="NC2023">NATURAL CALAMITIES 2023</option>
+	<option value="NSPGY">NIRMAN SHRAMIK PUCCA GHAR YOJANA</option>
+	<option value="OIGHS">OTHER IDENTIFIED GROUP HOUSING SCHEME</option>
+	<option value="PDU">PANDIT DINDAYAL UPADHAYA FINANCIAL ASSISTANCE FOR GHARKUL LAND PURCHASE</option>
+	<option value="PDAY">PARDHI AWAAS YOJANA</option>
+	<option value="SP_PTG1718">PRIMITIVE TRIBAL GROUP 1718</option>
+	<option value="SP_PTG2122">PRIMITIVE TRIBAL GROUP 2122</option>
+	<option value="SP_PTG">PRIMITIVE TRIBAL GROUP</option>
+	<option value="PAY">PRIYADARSHINI AWAAS YOJANA</option>
+	<option value="RAY">RAJIV AWAAS YOJANA</option>
+	<option value="RGAY">RAJIV GANDHI AWAAS YOJANA</option>
+	<option value="RAYS">RAMAI AWAAS YOJNA FOR SC</option>
+	<option value="SP_ROSM">REHABILITATION OF SURRENDERED MILITANTS</option>
+	<option value="SP_ST">SAHARIYA TRIBES</option>
+	<option value="SAY">SHABARI AWAAS YOJANA</option>
+	<option value="SP_SA">SILICOSIS AFFECTED</option>
+	<option value="ISP">SPECIAL PACKAGE</option>
+	<option value="SP_5P">SPECIAL PROJECT- 5PERCENT</option>
+	<option value="SP_SPO">SPECIAL PROJECT- OTHER</option>
+	<option value="SSFAA_2223">SPECIAL SCHEME FLOOD AFFECTED AREA</option>
+	<option value="SST_2223">SPECIAL PROJECT NLFT(SD)</option>
+	<option value="SP_PHS">SPECIAL PROJECT PERMANENT HOUSING SCHEME</option>
+	<option value="SP_STRIB">SULLUNG TRIBES</option>
+	<option value="SP_TV">TORNADO VICTIMS</option>
+	<option value="FANI">Special Scheme Fani</option>
+	<option value="SP_SNNAH">SURRENDED NAXALITS AND NAXALIT AFFECTED HOUSEHOLDS</option>
+	<option value="IUP">UPGRADATION</option>
+	<option value="YCMVY">YASHWANTRAO CHAVAN MUKT VASAHAT YOJANA</option>
+
+</select>
+                            </div>
+                            <div class="form-group">
+                                <select name="ctl00$ContentPlaceHolder1$ddlState" onchange="javascript:skm_LockScreen();setTimeout('__doPostBack(\'ctl00$ContentPlaceHolder1$ddlState\',\'\')', 0)" id="ctl00_ContentPlaceHolder1_ddlState" class="form-control" aria-label="Select State" style="width:100%;">
+	<option value="0">All States</option>
+	<option value="03">ARUNACHAL PRADESH</option>
+	<option value="04">ASSAM</option>
+	<option value="05">BIHAR</option>
+	<option value="33">CHHATTISGARH</option>
+	<option value="10">GOA</option>
+	<option value="11">GUJARAT</option>
+	<option value="12">HARYANA</option>
+	<option value="13">HIMACHAL PRADESH</option>
+	<option value="14">JAMMU AND KASHMIR</option>
+	<option value="34">JHARKHAND</option>
+	<option value="16">KERALA</option>
+	<option value="17">MADHYA PRADESH</option>
+	<option value="18">MAHARASHTRA</option>
+	<option value="20">MANIPUR</option>
+	<option value="21">MEGHALAYA</option>
+	<option value="22">MIZORAM</option>
+	<option value="23">NAGALAND</option>
+	<option value="24">ODISHA</option>
+	<option value="26">PUNJAB</option>
+	<option value="27">RAJASTHAN</option>
+	<option value="28">SIKKIM</option>
+	<option value="29">TAMIL NADU</option>
+	<option value="30">TRIPURA</option>
+	<option value="31">UTTAR PRADESH</option>
+	<option value="35">UTTARAKHAND</option>
+	<option value="32">WEST BENGAL</option>
+	<option value="01">ANDAMAN AND NICOBAR</option>
+	<option value="07">DADRA AND NAGAR HAVELI</option>
+	<option value="08">DAMAN AND DIU</option>
+	<option value="19">LAKSHADWEEP</option>
+	<option value="25">PUDUCHERRY</option>
+	<option value="02">ANDHRA PRADESH</option>
+	<option selected="selected" value="15">KARNATAKA</option>
+	<option value="36">TELANGANA</option>
+	<option value="37">LADAKH</option>
+
+</select>
+                            </div>
+                            <div class="form-group">
+                                <select name="ctl00$ContentPlaceHolder1$ddlDistrict" onchange="javascript:skm_LockScreen();setTimeout('__doPostBack(\'ctl00$ContentPlaceHolder1$ddlDistrict\',\'\')', 0)" id="ctl00_ContentPlaceHolder1_ddlDistrict" class="form-control" aria-label="Select District" style="width:100%;">
+	<option value="0">&lt;--Select--&gt;</option>
+	<option value="1501">BAGALKOTE</option>
+	<option value="1505">BALLARI</option>
+	<option value="1504">BELAGAVI</option>
+	<option value="1502">BENGALURU</option>
+	<option value="1503">BENGALURU RURAL</option>
+	<option selected="selected" value="1506">BIDAR</option>
+	<option value="1508">CHAMARAJA NAGARA</option>
+	<option value="1528">CHIKKABALLAPURA</option>
+	<option value="1509">CHIKKAMAGALURU</option>
+	<option value="1510">CHITRADURGA</option>
+	<option value="1511">DAKSHINA KANNADA</option>
+	<option value="1512">DAVANAGERE</option>
+	<option value="1513">DHARWAR</option>
+	<option value="1514">GADAG</option>
+	<option value="1516">HASSAN</option>
+	<option value="1517">HAVERI</option>
+	<option value="1515">KALABURAGI</option>
+	<option value="1518">KODAGU</option>
+	<option value="1519">KOLAR</option>
+	<option value="1520">KOPPAL</option>
+	<option value="1521">MANDYA</option>
+	<option value="1522">MYSURU</option>
+	<option value="1523">RAICHUR</option>
+	<option value="1529">RAMANAGARA</option>
+	<option value="1524">SHIVAMOGGA</option>
+	<option value="1525">TUMAKURU</option>
+	<option value="1526">UDUPI</option>
+	<option value="1527">UTTARA KANNADA</option>
+	<option value="1531">VIJAYANAGARA</option>
+	<option value="1507">VIJAYPURA</option>
+	<option value="1530">YADGIR</option>
+
+</select>
+                            </div>
+                            <div class="form-group">
+                                
+                            </div>
+
+                            
+                            
+
+                            <div class="form-group text-center">
+                                <input type="submit" name="ctl00$ContentPlaceHolder1$btnSubmit" value="Submit" onclick="javascript:skm_LockScreen();" id="ctl00_ContentPlaceHolder1_btnSubmit" class="btn btn-primary btn-md" style="background-color: #243649; border-color: #806000; border-radius: 0; width: 100%">
+                            </div>
+                        </div>
+                        <div class="panel-footer" style="background: #FFCCCC;">
+                            <!-- Removed Color Reliance (WCAG 1.4.1) -->
+                            <span id="ctl00_ContentPlaceHolder1_lbl_msg" style="background-color:#FFCCCC;">⚠️ Note: Rows marked with [Not As on Date] indicate data is not 'As on date'.</span>
+                        </div>
+                    </section>
+
+                    <div id="skm_LockPane" class="LockOff" aria-live="polite" role="status">
+                        <img alt="Processing" style="height: 60px; width: 60px" src="/netiay/images/processing.gif">
+                        <span class="sr-only">Processing report request...</span>
+                    </div>
+
+                </div>
+
+                <div class="col-lg-10 col-md-9">
+                    <div class="card card-nav-tabs">
+                        <div class="card-header card-header-primary">
+                            <div class="nav-tabs-navigation">
+                                <div class="nav-tabs-wrapper">
+                                    <ul class="nav nav-tabs" role="tablist">
+                                        <!-- Validated aria-controls mapping (WCAG 4.1.2) -->
+                                        
+                                        
+                                        
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="tab-content">
+                            <!-- Phase 1 Tab -->
+                            <div id="p1" class="tab-pane fade" role="tabpanel">
+                                <div class="panel panel-info panel-info-manual border-zero">
+                                    <div class="panel-heading border-zero panel-heading-manual">
+                                        <h2 style="font-size: 16px; margin: 0; font-weight: bold; padding: 5px;">
+                                            <i class="fa fa-table" aria-hidden="true"></i>&nbsp;B.1 Annual target and allocation report
+                                        </h2>
+                                    </div>
+                                    
+                                    <div class="panel-body">
+                                        <div class="table-responsive">
+                                            <div id="ctl00_ContentPlaceHolder1_PanelPrint">
+	
+                                                <table class="sr-only">
+                                                    <tbody><tr>
+                                                        <td>B.1 Annual target and allocation report</td>
+                                                        <td>As On: 22/11/2026 11:20:16</td>
+                                                    </tr>
+                                                </tbody></table>
+                                                <div>
+                                                    <div class="row">
+                                                        <div class="col-md-6">
+                                                            <a onclick="notifyScreenReader('Excel download started.');" id="ctl00_ContentPlaceHolder1_btnExportPhase1" class="btn btn-info-excel" aria-label="Allocation Phase Wise report Centre Download Excel (size: 20.8 KB)" href="javascript:__doPostBack('ctl00$ContentPlaceHolder1$btnExportPhase1','')"><i class="fa fa-file-excel" aria-hidden="true"></i> </a>
+                                                            <a onclick="notifyScreenReader('PDF download started.');" id="ctl00_ContentPlaceHolder1_btnExportPdfPhase1" class="btn btn-info-pdf" aria-label="Allocation Phase Wise report Centre Download Pdf (size: 4.6 KB)" href="javascript:__doPostBack('ctl00$ContentPlaceHolder1$btnExportPdfPhase1','')"><i class="fa fa-file-pdf" aria-hidden="true"></i> </a>
+                                                        </div>
+                                                        <div class="col-md-6">
+                                                            <div class="text-right">
+                                                                <strong>( Rs. in lakhs and Units in No.)</strong>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <!-- Scrollable Keyboard Access & Accessible Header config (WCAG 2.1.1, 1.3.1) -->
+                                                <div class="scrollable-grid-region" tabindex="0" role="region" aria-label="Phase 1 Data Table">
+                                                    
+                                                </div>
+                                            
+</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Phase 2 Tab -->
+                            <div id="p2" class="tab-pane fade" role="tabpanel">
+                                <div class="panel panel-info panel-info-manual border-zero">
+                                    <div class="panel-heading border-zero panel-heading-manual">
+                                        <h2 style="font-size: 16px; margin: 0; font-weight: bold; padding: 5px;">
+                                            <i class="fa fa-table" aria-hidden="true"></i>&nbsp;B.1 Annual target and allocation report
+                                        </h2>
+                                    </div>
+                                    
+                                    <div class="panel-body">
+                                        <div>
+                                            <div id="ctl00_ContentPlaceHolder1_PanelPrintPhase2">
+	
+                                                <table class="sr-only">
+                                                    <tbody><tr>
+                                                        <td>B.1 Annual target and allocation report</td>
+                                                        <td>As On: 22/11/2026 11:20:16</td>
+                                                    </tr>
+                                                </tbody></table>
+                                                <div>
+                                                    <div class="row">
+                                                        <div class="col-md-6">
+                                                            <a onclick="notifyScreenReader('Excel download started.');" id="ctl00_ContentPlaceHolder1_btnExportPhase2" class="btn btn-info-excel" aria-label="Download Allocation Phase Wise Phase-II Report as Excel" href="javascript:__doPostBack('ctl00$ContentPlaceHolder1$btnExportPhase2','')"><i class="fa fa-file-excel" aria-hidden="true"></i> </a>
+                                                            <a onclick="notifyScreenReader('PDF download started.');" id="ctl00_ContentPlaceHolder1_btnExportPdfPhase2" class="btn btn-info-pdf" aria-label="Download Allocation Phase Wise Phase-II Report as PDF" href="javascript:__doPostBack('ctl00$ContentPlaceHolder1$btnExportPdfPhase2','')"><i class="fa fa-file-pdf" aria-hidden="true"></i> </a>
+                                                        </div>
+                                                        <div class="col-md-6">
+                                                            <div class="text-right">
+                                                                <strong>( Rs. in lakhs and Units in No.)</strong>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="table-responsive scrollable-grid-region" tabindex="0" role="region" aria-label="Phase 2 Data Table" style="height: 500px;">
+                                                    
+                                                    <b>
+                                                        
+                                                    </b>
+                                                </div>
+                                            
+</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Cumulative Tab -->
+                            <div id="p3" class="tab-pane fade active in" role="tabpanel">
+                                <div class="panel panel-info panel-info-manual border-zero">
+                                    <div class="panel-heading border-zero panel-heading-manual">
+                                        <h2 style="font-size: 16px; margin: 0; font-weight: bold; padding: 5px;">
+                                            <i class="fa fa-table" aria-hidden="true"></i>&nbsp;B.1 Annual target and allocation report
+                                        </h2>
+                                    </div>
+                                    
+                                    <div class="panel-body">
+                                        <div>
+                                            <div id="ctl00_ContentPlaceHolder1_PanelPrintPhase3">
+	
+                                                <table class="sr-only">
+                                                    <tbody><tr>
+                                                        <td>B.1 Annual target and allocation report</td>
+                                                        <td>As On: 22/11/2026 11:20:16</td>
+                                                    </tr>
+                                                </tbody></table>
+                                                <div class="row">
+                                                    <div class="col-md-6">
+                                                        <a onclick="notifyScreenReader('Excel download started.');" id="ctl00_ContentPlaceHolder1_btnExportPhase3" class="btn btn-info-excel" aria-label="Download Allocation Phase Wise Cumulative Report as Excel" href="javascript:__doPostBack('ctl00$ContentPlaceHolder1$btnExportPhase3','')"><i class="fa fa-file-excel" aria-hidden="true"></i> </a>
+                                                        <a onclick="notifyScreenReader('PDF download started.');" id="ctl00_ContentPlaceHolder1_btnExportPdfPhase3" class="btn btn-info-pdf" aria-label="Download Allocation Phase Wise Cumulative Report as PDF" href="javascript:__doPostBack('ctl00$ContentPlaceHolder1$btnExportPdfPhase3','')"><i class="fa fa-file-pdf" aria-hidden="true"></i> </a>
+                                                    </div>
+                                                    <div class="col-md-6">
+                                                        <div class="text-right">
+                                                            <strong>( Rs. in lakhs and Units in No.)</strong>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="table-responsive scrollable-grid-region" tabindex="0" role="region" aria-label="Cumulative Data Table" style="height: 500px;">
+                                                    <div>
+		<table class="table table-bordered" cellspacing="0" rules="all" align="center" border="1" id="ctl00_ContentPlaceHolder1_gridPhase3" style="font-weight:normal;height:100%;width:100%;border-collapse:collapse;">
+			<tbody><tr class="GridViewScrollHeader " style="color:White;background-color:#78662F;font-weight:bold;">
+				<th scope="col">#SNo</th><th scope="col">Block Name</th><th scope="col">Target Set By District</th><th scope="col">District Allocation</th>
+			</tr><tr class="GridViewScrollItem" align="left" style="background-color:#FFF8E7;font-weight:bold;">
+				<td class="GridViewScrollItemCommon" align="left">
+                                                                    <span id="ctl00_ContentPlaceHolder1_gridPhase3_ctl02_lblRowNumberPhase3" style="font-weight:bold;"></span>
+                                                                </td><td class="GridViewScrollItemCommon" align="left" style="font-weight:bold;">Total</td><td>0</td><td>0.0000</td>
+			</tr><tr class="GridViewScrollItem" align="left">
+				<td class="GridViewScrollItemCommon" align="left">
+                                                                    <span id="ctl00_ContentPlaceHolder1_gridPhase3_ctl03_lblRowNumberPhase3" style="font-weight:bold;">1</span>
+                                                                </td><td class="GridViewScrollItemCommon" align="left" style="font-weight:bold;">AURAD</td><td>0</td><td>0.0000</td>
+			</tr><tr class="GridViewScrollItem" align="left">
+				<td class="GridViewScrollItemCommon" align="left">
+                                                                    <span id="ctl00_ContentPlaceHolder1_gridPhase3_ctl04_lblRowNumberPhase3" style="font-weight:bold;">2</span>
+                                                                </td><td class="GridViewScrollItemCommon" align="left" style="font-weight:bold;">BASAVAKALYAN</td><td>0</td><td>0.0000</td>
+			</tr><tr class="GridViewScrollItem" align="left">
+				<td class="GridViewScrollItemCommon" align="left">
+                                                                    <span id="ctl00_ContentPlaceHolder1_gridPhase3_ctl05_lblRowNumberPhase3" style="font-weight:bold;">3</span>
+                                                                </td><td class="GridViewScrollItemCommon" align="left" style="font-weight:bold;">BHALKI</td><td>0</td><td>0.0000</td>
+			</tr><tr class="GridViewScrollItem" align="left">
+				<td class="GridViewScrollItemCommon" align="left">
+                                                                    <span id="ctl00_ContentPlaceHolder1_gridPhase3_ctl06_lblRowNumberPhase3" style="font-weight:bold;">4</span>
+                                                                </td><td class="GridViewScrollItemCommon" align="left" style="font-weight:bold;">BIDAR</td><td>0</td><td>0.0000</td>
+			</tr><tr class="GridViewScrollItem" align="left">
+				<td class="GridViewScrollItemCommon" align="left">
+                                                                    <span id="ctl00_ContentPlaceHolder1_gridPhase3_ctl07_lblRowNumberPhase3" style="font-weight:bold;">5</span>
+                                                                </td><td class="GridViewScrollItemCommon" align="left" style="font-weight:bold;">CHITTAGUPPA</td><td>0</td><td>0.0000</td>
+			</tr><tr class="GridViewScrollItem" align="left">
+				<td class="GridViewScrollItemCommon" align="left">
+                                                                    <span id="ctl00_ContentPlaceHolder1_gridPhase3_ctl08_lblRowNumberPhase3" style="font-weight:bold;">6</span>
+                                                                </td><td class="GridViewScrollItemCommon" align="left" style="font-weight:bold;">HULASURU</td><td>0</td><td>0.0000</td>
+			</tr><tr class="GridViewScrollItem" align="left">
+				<td class="GridViewScrollItemCommon" align="left">
+                                                                    <span id="ctl00_ContentPlaceHolder1_gridPhase3_ctl09_lblRowNumberPhase3" style="font-weight:bold;">7</span>
+                                                                </td><td class="GridViewScrollItemCommon" align="left" style="font-weight:bold;">HUMNABAD</td><td>0</td><td>0.0000</td>
+			</tr><tr class="GridViewScrollItem" align="left">
+				<td class="GridViewScrollItemCommon" align="left">
+                                                                    <span id="ctl00_ContentPlaceHolder1_gridPhase3_ctl10_lblRowNumberPhase3" style="font-weight:bold;">8</span>
+                                                                </td><td class="GridViewScrollItemCommon" align="left" style="font-weight:bold;">KAMALANAGARA</td><td>0</td><td>0.0000</td>
+			</tr><tr class="GridViewScrollItem" align="left" style="background-color:#FFF8E7;font-weight:bold;">
+				<td class="GridViewScrollItemCommon" align="left">
+                                                                    <span id="ctl00_ContentPlaceHolder1_gridPhase3_ctl11_lblRowNumberPhase3" style="font-weight:bold;"></span>
+                                                                </td><td class="GridViewScrollItemCommon" align="left" style="font-weight:bold;">Total</td><td>0</td><td>0.0000</td>
+			</tr>
+		</tbody></table>
+	</div>
+                                                    <b>
+                                                        
+                                                    </b>
+                                                    <input type="hidden" name="ctl00$ContentPlaceHolder1$hidTAB" id="ctl00_ContentPlaceHolder1_hidTAB" value="image">
+                                                </div>
+                                            
+</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="text-left" style="margin-top: 15px;">
+                            <span style="color: red;">
+                                <b>
+                                    
+                                </b>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer carousel-wrapper">
+                <div class="container-fluid">
+                    <div class="row">
+                        <div class="col-lg-2 col-xs-4 col-sm-2">
+                            <a href="https://www.digitalindia.gov.in/" target="_blank" onclick="return confirm('This link will take you to an external web site.')">
+                                <img src="/netiay/images/footer/digital-india.png" alt="Digital India">
+                            </a>
+                        </div>
+                        <div class="col-lg-2 col-xs-4 col-sm-2">
+                            <a href="https://www.india.gov.in/" target="_blank" onclick="return confirm('This link will take you to an external web site.')">
+                                <img src="/netiay/images/footer/india-gov.png" alt="India Gov">
+                            </a>
+                        </div>
+                        <div class="col-lg-2 col-xs-4 col-sm-2">
+                            <a href="https://www.mygov.in/" target="_blank" onclick="return confirm('This link will take you to an external web site.')">
+                                <img src="/netiay/images/footer/mygov.png" alt="My Gov">
+                            </a>
+                        </div>
+                        <div class="col-lg-2 col-xs-4 col-sm-2">
+                            <a href="https://www.makeinindia.com/" target="_blank" onclick="return confirm('This link will take you to an external web site.')">
+                                <img src="/netiay/images/footer/makeinindia.png" alt="make in India">
+                            </a>
+                        </div>
+                        <div class="col-lg-2 col-xs-4 col-sm-2">
+                            <a href="https://egazette.nic.in/" target="_blank" onclick="return confirm('This link will take you to an external web site.')">
+                                <img src="/netiay/images/footer/e-gazette.png" alt="E-gazatte">
+                            </a>
+                        </div>
+                        <div class="col-lg-2 col-xs-4 col-sm-2">
+                            <a href="https://pgportal.gov.in/" target="_blank" onclick="return confirm('This link will take you to an external web site.')">
+                                <img src="/netiay/images/footer/pg-portal.png" alt="Pg Portal">
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="region-footer">
+                <div class="content-footer">
+                    <div class="wrapper footer-wrapper">
+                        <div class="footer-top-wrapper">
+                            <div class="container-fluid">
+                                <ul>
+                                    <li class="leaf"><a href="https://pmayg.dord.gov.in/netiay/terms-and-conditions.aspx">Terms &amp; Conditions</a></li>
+                                    <li class="leaf"><a href="https://pmayg.dord.gov.in/netiay/privacy-policy.aspx">Privacy Policy</a></li>
+                                    <li class="leaf"><a href="https://pmayg.dord.gov.in/netiay/hyperlinking-policy.aspx">Hyperlink Policy</a></li>
+                                    <li class="leaf"><a href="https://pmayg.dord.gov.in/netiay/copyright-policy.aspx">Copyright Policy</a></li>
+                                    <li class="leaf"><a href="https://pmayg.dord.gov.in/netiay/accessibility-statement.aspx">Accessibility Statement</a></li>
+                                    <li class="leaf"><a href="https://pmayg.dord.gov.in/netiay/disclaimer.aspx">Disclaimer</a></li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="footer-bottom-wrapper">
+                            <div class="container-fluid">
+                                <div class="row">
+                                    <div class="col-lg-10 col-md-8 col-sm-12 col-xs-12">
+                                        <div class="footer-content">
+                                            <div class="logo-bootstrap">
+                                                <a href="#" target="_BLANK" title="">
+                                                    <img src="/netiay/images/footer/nic-logo.png" alt="Built on Common Minimum Framework"></a>
+                                            </div>
+                                            <div class="copyright-content">
+                                                © Content owned, updated and maintained by <strong>Ministry of Rural Development | GoI</strong><span>Mord Platform is designed, developed and hosted by <a href="http://www.nic.in/" title="" target="_blank" onclick="return confirm('This link will take you to an external web site.')"><strong>National Informatics Centre( NIC )</strong></a></span>
+                                                <span style="display: inline-block;">Visitors: <strong><mark>2500</mark></strong></span>
+                                                <span class="lastupdated" style="display: inline-block;">Last Updated: <strong><mark>
+                                                    28/10/2026</mark></strong></span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-2 col-md-4 col-sm-12 col-xs-12">
+                                        <div class="" style="display: inline-block; padding: 24px 0;">
+                                            <div class="row">
+                                                <div class="col-lg-6 col-md-6 col-sm-6 col-xs-6">
+                                                    <img src="/netiay/images/valid-html401.png" alt="valid-HTML5">
+                                                </div>
+                                                <div class="col-lg-6 col-md-6 col-sm-6 col-xs-6">
+                                                    <img src="/netiay/images/valid-css2.png" alt="valid-CSS3">
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    
+
+<script type="text/javascript">
+//<![CDATA[
+notifyScreenReader('Report processed successfully. Data tables are updated.');//]]>
+</script>
+</form>
+
+
+
+</body></html>
